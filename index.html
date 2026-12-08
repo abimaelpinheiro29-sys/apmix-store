@@ -31,13 +31,16 @@ footer{text-align:center;color:#94a3b8;padding:32px 20px 48px}
 <a class="btn btn-blue" href="https://t.me/+NAmUDf_eHZI3NjYx">Canal no Telegram — ApMix Store</a>
 <p style="font-size:14px">✅ Entrada grátis &nbsp;•&nbsp; ✅ Ofertas todos os dias &nbsp;•&nbsp; ✅ Links oficiais da Shopee</p>
 </header>
-<div style="background:#facc15;color:#111827;text-align:center;padding:12px;font-weight:800">⚡ OFERTA DO DIA — só hoje, enquanto durar o estoque!</div>
+<div style="background:#facc15;color:#111827;text-align:center;padding:12px;font-weight:800">⚡ OFERTA DO DIA — só hoje, enquanto durar o estoque! Termina em <span id="timer">--:--:--</span></div>
 <section>
-<h2>🔥 Ofertas em destaque</h2>
-<div class="cards">
-<div class="card"><h3>Kit 2 Perfume Árabe</h3><p>Beleza — fragrância marcante, ótimo custo-benefício.</p><div class="price">R$ 21,71</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
-<div class="card"><h3>Churrasqueira Elétrica de Mesa</h3><p>Casa — prática pra churrasco em casa, sem fumaça.</p><div class="price">R$ 99,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
-<div class="card"><h3>Garrafa Térmica</h3><p>Casa — mantém a bebida gelada ou quente por horas.</p><div class="price">R$ 19,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+<h2>🔍 Buscar oferta</h2>
+<input id="busca" type="search" placeholder="Digite o que você procura: perfume, churrasqueira, garrafa..." style="width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:16px">
+<p id="sem-resultado" style="display:none;color:#fca5a5">Nenhuma oferta encontrada aqui. Entra no grupo que todo dia tem oferta nova 👇</p>
+<h2 style="margin-top:32px">🔥 Ofertas em destaque</h2>
+<div class="cards" id="ofertas">
+<div class="card" data-nome="kit 2 perfume arabe beleza fragrancia"><h3>Kit 2 Perfume Árabe</h3><p>Beleza — fragrância marcante, ótimo custo-benefício.</p><div class="price">R$ 21,71</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+<div class="card" data-nome="churrasqueira eletrica de mesa casa churrasco"><h3>Churrasqueira Elétrica de Mesa</h3><p>Casa — prática pra churrasco em casa, sem fumaça.</p><div class="price">R$ 99,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+<div class="card" data-nome="garrafa termica casa bebida gelada quente"><h3>Garrafa Térmica</h3><p>Casa — mantém a bebida gelada ou quente por horas.</p><div class="price">R$ 19,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
 </div>
 <p style="color:#94a3b8;font-size:14px">Preços e disponibilidade podem mudar na Shopee. Novas ofertas todos os dias no grupo.</p>
 <h2 style="margin-top:40px">O que você encontra aqui</h2>
@@ -46,6 +49,12 @@ footer{text-align:center;color:#94a3b8;padding:32px 20px 48px}
 <div class="card"><h3>💄 Beleza</h3><p>Cuidados, maquiagem e perfumes com desconto.</p></div>
 <div class="card"><h3>📱 Eletrônicos</h3><p>Fones, acessórios e tecnologia em oferta.</p></div>
 </div>
+<h2 style="margin-top:40px">💬 Quem já economizou</h2>
+<div class="cards">
+<div class="card"><h3>⭐⭐⭐⭐⭐</h3><p>“Comprei pelo grupo e chegou certinho, paguei bem mais barato.” — cliente ApMix</p></div>
+<div class="card"><h3>⭐⭐⭐⭐⭐</h3><p>“Todo dia tem oferta boa, já economizei na casa e na beleza.” — cliente ApMix</p></div>
+</div>
+<p style="color:#94a3b8;font-size:14px">Comprou e gostou? Manda seu print no grupo que a gente coloca aqui.</p>
 <h2 style="margin-top:40px">Como funciona</h2>
 <div class="step"><strong>1.</strong> Entre grátis no grupo do WhatsApp ou no canal do Telegram.</div>
 <div class="step"><strong>2.</strong> Receba as ofertas todos os dias, das 8h às 22h.</div>
@@ -53,5 +62,12 @@ footer{text-align:center;color:#94a3b8;padding:32px 20px 48px}
 </section>
 <footer>ApMix Store — Achadinhos da Shopee todos os dias.<br>As ofertas usam links de afiliado da Shopee.</footer>
 <a href="https://achados.me/apmix-store/grupo" style="position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.4)">💬 Entrar no grupo</a>
+<script>
+function fimDia(){var a=new Date();a.setHours(23,59,59,999);return a}
+var fim=fimDia();
+function tick(){var d=fim-new Date();if(d<0){fim=fimDia();d=fim-new Date()}var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);document.getElementById('timer').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+setInterval(tick,1000);tick();
+document.getElementById('busca').addEventListener('input',function(e){var q=e.target.value.toLowerCase().trim();var n=0;document.querySelectorAll('#ofertas .card').forEach(function(c){var ok=!q||c.getAttribute('data-nome').includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('sem-resultado').style.display=n?'none':'block'});
+</script>
 </body>
 </html>
