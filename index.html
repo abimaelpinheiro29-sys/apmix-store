@@ -8,34 +8,45 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#f8fafc}
 header{background:linear-gradient(135deg,#ee4d2d,#f97316);padding:56px 20px;text-align:center}
-h1{margin:0;font-size:42px}header p{font-size:19px;color:#fff7ed;max-width:620px;margin:16px auto 24px}
+.logo{font-size:52px}.logo span{color:#ffe08a}
+h1{margin:8px 0;font-size:42px}header p{font-size:19px;color:#fff7ed;max-width:620px;margin:16px auto 24px}
 .btn{display:inline-block;background:#fff;color:#ee4d2d;padding:15px 26px;border-radius:999px;font-weight:800;text-decoration:none;margin:6px}
-.btn2{background:#25d366;color:#fff}
+.btn-green{background:#25d366;color:#fff}.btn-blue{background:#229ed9;color:#fff}
 section{max-width:900px;margin:0 auto;padding:40px 20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:24px;text-align:left}
 .card h3{margin:0 0 8px}.card p{color:#cbd5e1;margin:0}
-.steps{counter-reset:s}.step{background:#1e293b;border-radius:14px;padding:18px;margin:12px 0;text-align:left}
+.price{font-size:26px;font-weight:800;color:#4ade80;margin:12px 0}
+.buy{display:inline-block;background:#ee4d2d;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.step{background:#1e293b;border-radius:14px;padding:18px;margin:12px 0;text-align:left}
 footer{text-align:center;color:#94a3b8;padding:32px 20px 48px}
 </style>
 </head>
 <body>
 <header>
-<h1>🛒 ApMix Store</h1>
-<p>Ofertas da Shopee com desconto todos os dias — casa, beleza e eletrônicos, escolhidas a dedo pra você economizar.</p>
+<div class="logo">🛒 <span>ApMix</span> Store</div>
+<h1>Ofertas da Shopee todos os dias</h1>
+<p>Casa, beleza e eletrônicos com desconto, escolhidos a dedo pra você economizar. Entrada grátis.</p>
 <a class="btn" href="https://achados.me/apmix-store/grupo">Entrar no grupo do WhatsApp</a>
-<a class="btn btn2" href="https://achados.me/apmix-store">Ver ofertas</a>
+<a class="btn btn-blue" href="https://achados.me/apmix-store">Canal no Telegram — ApMix Store</a>
 <p style="font-size:14px">✅ Entrada grátis &nbsp;•&nbsp; ✅ Ofertas todos os dias &nbsp;•&nbsp; ✅ Links oficiais da Shopee</p>
 </header>
 <section>
-<h2>O que você encontra aqui</h2>
+<h2>🔥 Ofertas em destaque</h2>
+<div class="cards">
+<div class="card"><h3>Kit 2 Perfume Árabe</h3><p>Beleza — fragrância marcante, ótimo custo-benefício.</p><div class="price">R$ 21,71</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+<div class="card"><h3>Churrasqueira Elétrica de Mesa</h3><p>Casa — prática pra churrasco em casa, sem fumaça.</p><div class="price">R$ 99,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+<div class="card"><h3>Garrafa Térmica</h3><p>Casa — mantém a bebida gelada ou quente por horas.</p><div class="price">R$ 19,90</div><a class="buy" href="https://achados.me/apmix-store/grupo">Ver oferta</a></div>
+</div>
+<p style="color:#94a3b8;font-size:14px">Preços e disponibilidade podem mudar na Shopee. Novas ofertas todos os dias no grupo.</p>
+<h2 style="margin-top:40px">O que você encontra aqui</h2>
 <div class="cards">
 <div class="card"><h3>🏠 Casa</h3><p>Utilidades, decoração e tudo pra sua casa por menos.</p></div>
 <div class="card"><h3>💄 Beleza</h3><p>Cuidados, maquiagem e perfumes com desconto.</p></div>
 <div class="card"><h3>📱 Eletrônicos</h3><p>Fones, acessórios e tecnologia em oferta.</p></div>
 </div>
 <h2 style="margin-top:40px">Como funciona</h2>
-<div class="step"><strong>1.</strong> Entre grátis no grupo do WhatsApp.</div>
+<div class="step"><strong>1.</strong> Entre grátis no grupo do WhatsApp ou no canal do Telegram.</div>
 <div class="step"><strong>2.</strong> Receba as ofertas todos os dias, das 8h às 22h.</div>
 <div class="step"><strong>3.</strong> Clique no link, compre na Shopee e economize.</div>
 </section>
